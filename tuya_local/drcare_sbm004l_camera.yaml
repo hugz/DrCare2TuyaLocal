@@ -1,0 +1,375 @@
+name: Baby monitor camera
+products:
+  - id: hk1ixtuvev4sm2nq
+    manufacturer: Dr.Care
+    model: SBM004 L
+entities:
+  - entity: switch
+    translation_key: camera_record
+    dps:
+      - id: 150
+        type: boolean
+        optional: true
+        name: switch
+  - entity: switch
+    translation_key: motion_detection
+    category: config
+    dps:
+      - id: 134
+        type: boolean
+        optional: true
+        name: switch
+  - entity: switch
+    name: Camera privacy
+    icon: "mdi:incognito"
+    dps:
+      - id: 105
+        type: boolean
+        name: switch
+  - entity: light
+    translation_key: indicator
+    category: config
+    dps:
+      - id: 101
+        type: boolean
+        name: switch
+  - entity: switch
+    translation_key: flip_image
+    category: config
+    dps:
+      - id: 103
+        type: boolean
+        name: switch
+  - entity: switch
+    translation_key: watermark
+    category: config
+    dps:
+      - id: 104
+        type: boolean
+        optional: true
+        name: switch
+  - entity: select
+    translation_key: motion_sensitivity
+    category: config
+    dps:
+      - id: 106
+        type: string
+        name: option
+        optional: true
+        mapping:
+          - dps_val: "0"
+            value: low
+          - dps_val: "1"
+            value: medium
+          - dps_val: "2"
+            value: high
+  - entity: select
+    translation_key: night_vision
+    category: config
+    dps:
+      - id: 108
+        type: string
+        optional: true
+        name: option
+        mapping:
+          - dps_val: "0"
+            value: auto
+          - dps_val: "1"
+            value: "off"
+          - dps_val: "2"
+            value: "on"
+  - entity: sensor
+    class: enum
+    translation_key: sd_status
+    category: diagnostic
+    dps:
+      - id: 110
+        type: integer
+        name: sensor
+        optional: true
+        mapping:
+          - dps_val: 1
+            value: normal
+          - dps_val: 2
+            value: fault
+          - dps_val: 3
+            value: full
+          - dps_val: 4
+            value: formatting
+          - dps_val: 5
+            value: missing
+          - dps_val: null
+            value: normal
+            hidden: true
+      - id: 109
+        type: string
+        name: memory_card_capacity
+        optional: true
+  - entity: button
+    name: Format SD card
+    category: diagnostic
+    icon: "mdi:delete-empty"
+    dps:
+      - id: 111
+        type: boolean
+        optional: true
+        name: button
+      - id: 117
+        type: integer
+        optional: true
+        name: sd_format_status
+        mapping:
+          - dps_val: 2000
+            value: Formatting
+          - dps_val: 2001
+            value: Format error
+          - dps_val: 2002
+            value: "No SD card"
+          - dps_val: 2003
+            value: Card error
+  - entity: button
+    name: PTZ stop
+    icon: "mdi:pan"
+    category: config
+    dps:
+      - id: 116
+        type: boolean
+        name: button
+        optional: true
+  - entity: button
+    name: PTZ up
+    icon: "mdi:pan-up"
+    category: config
+    dps:
+      - id: 119
+        type: string
+        name: button
+        optional: true
+        mapping:
+          - dps_val: "0"
+            value: true
+          - value: false
+  - entity: button
+    name: PTZ right-up
+    icon: "mdi:pan-top-right"
+    category: config
+    dps:
+      - id: 119
+        type: string
+        name: button
+        optional: true
+        mapping:
+          - dps_val: "1"
+            value: true
+          - value: false
+  - entity: button
+    name: PTZ right
+    icon: "mdi:pan-right"
+    category: config
+    dps:
+      - id: 119
+        type: string
+        name: button
+        optional: true
+        mapping:
+          - dps_val: "2"
+            value: true
+          - value: false
+  - entity: button
+    name: PTZ down
+    icon: "mdi:pan-down"
+    category: config
+    dps:
+      - id: 119
+        type: string
+        name: button
+        optional: true
+        mapping:
+          - dps_val: "4"
+            value: true
+          - value: false
+  - entity: button
+    name: PTZ left
+    icon: "mdi:pan-left"
+    category: config
+    dps:
+      - id: 119
+        type: string
+        name: button
+        optional: true
+        mapping:
+          - dps_val: "6"
+            value: true
+          - value: false
+  - entity: select
+    translation_key: recording_mode
+    category: config
+    dps:
+      - id: 151
+        type: string
+        name: option
+        optional: true
+        mapping:
+          - dps_val: "1"
+            value: event
+          - dps_val: "2"
+            value: continuous
+  - entity: number
+    translation_key: volume
+    category: config
+    dps:
+      - id: 160
+        type: integer
+        name: value
+        range:
+          min: 1
+          max: 10
+  - entity: select
+    name: Anti-flicker
+    icon: "mdi:television-classic"
+    category: config
+    dps:
+      - id: 188
+        type: string
+        name: option
+        optional: true
+        mapping:
+          - dps_val: "0"
+            value: "Off"
+          - dps_val: "1"
+            value: "50Hz"
+          - dps_val: "2"
+            value: "60Hz"
+  - entity: event
+    translation_key: notification
+    dps:
+      # All alerts arrive on dp 212 as base64-encoded JSON. The alert type is in "cmd":
+      # ipc_motion (motion), ipc_temp_low (temperature too low), probably ipc_temp_high.
+      - id: 212
+        type: string
+        name: event
+        optional: true
+        mapping:
+          - dps_val: null
+            value: null
+          - value: alert
+      - id: 212
+        type: string
+        optional: true
+        name: message
+  - entity: switch
+    name: Lullaby
+    icon: "mdi:music"
+    dps:
+      - id: 234
+        type: string
+        name: switch
+        optional: true
+        mapping:
+          - dps_val: "1"
+            value: true
+          - dps_val: "0"
+            value: false
+            icon: "mdi:music-off"
+  - entity: select
+    name: Lullaby track
+    icon: "mdi:playlist-music"
+    dps:
+      - id: 235
+        type: string
+        name: option
+        optional: true
+        mapping:
+          - dps_val: "0"
+            value: "1"
+          - dps_val: "1"
+            value: "2"
+          - dps_val: "2"
+            value: "3"
+          - dps_val: "3"
+            value: "4"
+          - dps_val: "4"
+            value: "5"
+          - dps_val: "5"
+            value: "6"
+          - dps_val: "6"
+            value: "7"
+          - dps_val: "7"
+            value: "8"
+  - entity: sensor
+    class: temperature
+    dps:
+      - id: 142
+        type: integer
+        name: sensor
+        optional: true
+        unit: C
+        class: measurement
+        mapping:
+          - scale: 10
+  - entity: sensor
+    class: humidity
+    dps:
+      - id: 143
+        type: integer
+        name: sensor
+        optional: true
+        unit: "%"
+        class: measurement
+  - entity: select
+    translation_key: temperature_unit
+    category: config
+    dps:
+      - id: 240
+        type: string
+        name: option
+        optional: true
+        mapping:
+          - dps_val: "0"
+            value: celsius
+          - dps_val: "1"
+            value: fahrenheit
+  - entity: switch
+    name: High temperature alert
+    icon: "mdi:thermometer-alert"
+    category: config
+    dps:
+      - id: 241
+        type: boolean
+        name: switch
+        optional: true
+  - entity: switch
+    name: Low temperature alert
+    icon: "mdi:thermometer-alert"
+    category: config
+    dps:
+      - id: 242
+        type: boolean
+        name: switch
+        optional: true
+  - entity: number
+    name: High temperature limit
+    category: config
+    class: temperature
+    dps:
+      - id: 243
+        type: integer
+        name: value
+        optional: true
+        unit: C
+        range:
+          min: 20
+          max: 38
+  - entity: number
+    name: Low temperature limit
+    category: config
+    class: temperature
+    dps:
+      - id: 244
+        type: integer
+        name: value
+        optional: true
+        unit: C
+        range:
+          min: 0
+          max: 37

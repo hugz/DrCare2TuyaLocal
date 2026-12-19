@@ -1,0 +1,93 @@
+# PTZ cross for a Lovelace dashboard (put it under the camera card).
+# Requires custom:button-card (HACS) and a script created from blueprints/script/tuya_ptz_step.yaml.
+# Replace script.baby_phone_ptz_step and button.baby_phone_ptz_stop with your own entity IDs.
+#
+# Tap an arrow: short step (default duration). Hold an arrow: long step (2 s). Centre: stop.
+type: grid
+columns: 3
+square: false
+cards:
+  - &spacer
+    type: custom:button-card
+    show_icon: false
+    show_name: false
+    tap_action:
+      action: none
+    hold_action:
+      action: none
+    styles:
+      card:
+        - background: none
+        - box-shadow: none
+        - border: none
+  - &arrow
+    type: custom:button-card
+    icon: mdi:chevron-up
+    show_name: false
+    tap_action:
+      action: perform-action
+      perform_action: script.baby_phone_ptz_step
+      data:
+        direction: up
+    hold_action:
+      action: perform-action
+      perform_action: script.baby_phone_ptz_step
+      data:
+        direction: up
+        duration: 2
+    styles:
+      icon:
+        - width: 32px
+  - *spacer
+  - <<: *arrow
+    icon: mdi:chevron-left
+    tap_action:
+      action: perform-action
+      perform_action: script.baby_phone_ptz_step
+      data:
+        direction: left
+    hold_action:
+      action: perform-action
+      perform_action: script.baby_phone_ptz_step
+      data:
+        direction: left
+        duration: 2
+  - type: custom:button-card
+    icon: mdi:stop
+    show_name: false
+    tap_action:
+      action: perform-action
+      perform_action: button.press
+      target:
+        entity_id: button.baby_phone_ptz_stop
+    styles:
+      icon:
+        - width: 28px
+  - <<: *arrow
+    icon: mdi:chevron-right
+    tap_action:
+      action: perform-action
+      perform_action: script.baby_phone_ptz_step
+      data:
+        direction: right
+    hold_action:
+      action: perform-action
+      perform_action: script.baby_phone_ptz_step
+      data:
+        direction: right
+        duration: 2
+  - *spacer
+  - <<: *arrow
+    icon: mdi:chevron-down
+    tap_action:
+      action: perform-action
+      perform_action: script.baby_phone_ptz_step
+      data:
+        direction: down
+    hold_action:
+      action: perform-action
+      perform_action: script.baby_phone_ptz_step
+      data:
+        direction: down
+        duration: 2
+  - *spacer

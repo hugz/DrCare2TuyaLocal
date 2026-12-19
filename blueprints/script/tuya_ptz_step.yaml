@@ -1,0 +1,95 @@
+blueprint:
+  name: Tuya PTZ camera - step move
+  description: >
+    Moves a Tuya PTZ camera (Tuya Local integration) by one small step.
+    Many Tuya cameras keep turning after a direction command until "PTZ stop"
+    is sent: this script presses the direction button, waits, then presses
+    "PTZ stop".
+
+
+    Call it with `direction` (up, down, left, right) and an optional
+    `duration` in seconds.
+  domain: script
+  source_url: https://github.com/hugz/DrCare2TuyaLocal/blob/main/blueprints/script/tuya_ptz_step.yaml
+  input:
+    up_button:
+      name: PTZ up button
+      selector:
+        entity:
+          filter:
+            - domain: button
+    down_button:
+      name: PTZ down button
+      selector:
+        entity:
+          filter:
+            - domain: button
+    left_button:
+      name: PTZ left button
+      selector:
+        entity:
+          filter:
+            - domain: button
+    right_button:
+      name: PTZ right button
+      selector:
+        entity:
+          filter:
+            - domain: button
+    stop_button:
+      name: PTZ stop button
+      selector:
+        entity:
+          filter:
+            - domain: button
+    default_duration:
+      name: Default step duration
+      description: How long the camera turns when no duration is given.
+      default: 0.5
+      selector:
+        number:
+          min: 0.2
+          max: 5
+          step: 0.1
+          unit_of_measurement: s
+
+mode: queued
+max: 10
+
+fields:
+  direction:
+    name: Direction
+    required: true
+    selector:
+      select:
+        options:
+          - up
+          - down
+          - left
+          - right
+  duration:
+    name: Duration
+    description: Leave empty to use the default step duration.
+    selector:
+      number:
+        min: 0.2
+        max: 5
+        step: 0.1
+        unit_of_measurement: s
+
+sequence:
+  - variables:
+      buttons:
+        up: !input up_button
+        down: !input down_button
+        left: !input left_button
+        right: !input right_button
+      default_duration: !input default_duration
+  - action: button.press
+    target:
+      entity_id: "{{ buttons[direction] }}"
+  - delay:
+      seconds: "{{ duration | default(default_duration, true) | float(0.5) }}"
+  - action: button.press
+    target:
+      entity_id: !input stop_button

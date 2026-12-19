@@ -1,0 +1,12 @@
+# go2rtc: the camera has no RTSP/ONVIF, the video comes from the Tuya cloud (go2rtc >= 1.9.13).
+# Get the tuya:// line from the go2rtc web UI: Add > Tuya > region + Tuya Smart email/password > Login.
+# Keep it out of this file: it contains your Tuya Smart password. Put it in an environment
+# variable (e.g. an env_file of the go2rtc container):
+#
+#   GO2RTC_TUYA_BABYPHONE='tuya://protect-eu.ismartlife.me?device_id=bf0123456789abcdefghij&email=name%40example.com&password=MyPassword123'
+#
+# (fictitious values; add &resolution=sd for the low-definition stream)
+
+streams:
+  babyphone:
+    - ${GO2RTC_TUYA_BABYPHONE}
